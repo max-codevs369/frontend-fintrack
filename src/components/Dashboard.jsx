@@ -260,7 +260,7 @@ export default function Dashboard() {
   return (
     <UIContext.Provider value={ui}>
       <div className="min-h-screen bg-slate-50 font-sans">
-        <Header user={data.user} unread={data.unread} onAdd={() => setTxModal({ open: true, initial: null })}
+        <Header user={data.user} unread={data.unread} stats={{ balance: data.wallets.reduce((t, w) => t + w.balance, 0), streak: data.insights?.streak ?? 0, score: data.insights?.score ?? 0 }} onAdd={() => setTxModal({ open: true, initial: null })}
           onBell={openNotifications} onSettings={() => navigateTo('settings')} onLogout={logout} />
         {offline && (
           <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-center gap-3 text-xs font-bold text-amber-800" role="status">

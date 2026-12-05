@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass, faFileExcel, faFileCsv, faReceipt, faXmark } from '@fortawesome/free-solid-svg-icons';
 import TxItem from './TxItem';
+import MonthPicker from './MonthPicker';
 import { Empty, inputCls } from './Sheet';
 import { useUI } from '../../lib/ui';
 import { dateKey, dayLabel, isTransfer } from '../../lib/format';
@@ -13,6 +14,7 @@ export default function TransactionsView({ transactions, wallets, onEdit, onExpo
   const [month, setMonth] = useState('');
   const [wallet, setWallet] = useState('');
   const walletMap = useMemo(() => Object.fromEntries(wallets.map(w => [w.id, w])), [wallets]);
+  const activeMonths = useMemo(() => new Set(transactions.map(t => dateKey(t.date).slice(0, 7))), [transactions]);
 
   const filtered = useMemo(() => {
     const kw = q.trim().toLowerCase();
@@ -66,13 +68,13 @@ export default function TransactionsView({ transactions, wallets, onEdit, onExpo
           <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
           <input className={`${inputCls} pl-10`} placeholder="Cari catatan, kategori, atau nominal" value={q} onChange={e => setQ(e.target.value)} aria-label="Cari transaksi" />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {[['semua', 'Semua'], ['pemasukan', 'Masuk'], ['pengeluaran', 'Keluar'], ['transfer', 'Transfer']].map(([k, l]) => (
             <button key={k} type="button" onClick={() => setType(k)} aria-pressed={type === k}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border-2 ${type === k ? 'bg-slate-900 border-slate-900 text-white' : 'border-slate-200 text-slate-600'}`}>{l}</button>
+              className={`h-[34px] px-3 rounded-xl text-xs font-bold border-2 ${type === k ? 'bg-slate-900 border-slate-900 text-white' : 'border-slate-200 text-slate-600'}`}>{l}</button>
           ))}
-          <input type="month" className="px-3 py-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 text-slate-700" value={month} onChange={e => setMonth(e.target.value)} aria-label="Filter bulan" />
-          <select className="px-3 py-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 text-slate-700 bg-white" value={wallet} onChange={e => setWallet(e.target.value)} aria-label="Filter dompet">
+          <MonthPicker value={month} onChange={setMonth} marked={activeMonths} />
+          <select className="h-[34px] min-h-0 py-0 pl-3 pr-8 rounded-xl text-xs font-bold border-2 border-slate-200 text-slate-700 bg-white" value={wallet} onChange={e => setWallet(e.target.value)} aria-label="Filter dompet">
             <option value="">Semua dompet</option>
             {wallets.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
           </select>
