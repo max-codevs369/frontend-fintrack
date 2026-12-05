@@ -27,6 +27,9 @@ input[type="date"], input[type="month"], select {
 .animate-fade { animation: ft-fade .2s ease-out; }
 .animate-sheet { animation: ft-sheet .24s cubic-bezier(.2, .8, .2, 1); }
 .animate-pop { animation: ft-pop .18s ease-out; }
+@keyframes ft-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(18deg); } 30% { transform: rotate(-16deg); } 45% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
+.animate-ring { animation: ft-ring .9s ease-in-out; transform-origin: 50% 10%; }
+@media (prefers-reduced-motion: reduce) { .animate-ring { animation: none; } }
 .animate-fade-in { animation: ft-fade .25s ease-out; }
 
 .confetti {

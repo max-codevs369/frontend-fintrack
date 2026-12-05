@@ -62,6 +62,14 @@ export default function Dashboard() {
     setToast({ message, type, id: Date.now() });
   }, []);
   useEffect(() => {
+    const onNew = (e) => {
+      const n = e.detail;
+      notify(n.count > 1 ? `${n.title} (+${n.count - 1} lainnya)` : n.title, 'notification');
+    };
+    window.addEventListener('ft:new-notification', onNew);
+    return () => window.removeEventListener('ft:new-notification', onNew);
+  }, [notify]);
+  useEffect(() => {
     if (!toast) return undefined;
     const id = setTimeout(() => setToast(null), 3200);
     return () => clearTimeout(id);

@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faBell, faUser, faLock, faDatabase, faEyeSlash, faTriangleExclamation, faCircleNotch,
-  faPaperPlane, faServer, faMobileScreen, faRightFromBracket,
+  faPaperPlane, faServer, faMobileScreen, faRightFromBracket, faMusic,
 } from '@fortawesome/free-solid-svg-icons';
 import { Field, inputCls, ConfirmModal } from './Sheet';
 import { api, API_URL } from '../../lib/api';
+import { soundEnabled, setSoundEnabled, playSound } from '../../lib/sound';
 import { pushSupported, currentSubscription, enablePush, disablePush, isIOSWithoutInstall } from '../../lib/push';
 
 function Card({ icon, title, children, tone = 'bg-slate-100 text-slate-600' }) {
@@ -40,6 +41,8 @@ export default function SettingsView({ user, hide, setHide, onUserChange, notify
   const [savingName, setSavingName] = useState(false);
   const [pushOn, setPushOn] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
+  const [sound, setSound] = useState(soundEnabled);
+  const [soundIdx, setSoundIdx] = useState(0);
   const [pw, setPw] = useState({ current_password: '', new_password: '' });
   const [pwBusy, setPwBusy] = useState(false);
   const [del, setDel] = useState({ open: false, password: '', busy: false });
@@ -140,7 +143,22 @@ export default function SettingsView({ user, hide, setHide, onUserChange, notify
             {pushBusy ? <FontAwesomeIcon icon={faCircleNotch} spin /> : <FontAwesomeIcon icon={faPaperPlane} />} Kirim notifikasi uji
           </button>
         )}
-        <div className="border-t border-slate-100 mt-4 pt-2 divide-y divide-slate-100">
+        <div className="border-t border-slate-100 mt-4 pt-2">
+          <Toggle checked={sound} onChange={v => { setSound(v); setSoundEnabled(v); if (v) playSound('default', { force: true }); }}
+            label="Suara notifikasi" hint="Bunyi khas FinTrack saat ada notifikasi baru selagi aplikasi dibuka." />
+          {sound && (
+            <button type="button" onClick={() => {
+              const kinds = [['default', 'Umum'], ['budget', 'Anggaran'], ['recurring', 'Tagihan'], ['goal', 'Target tercapai'], ['reminder', 'Pengingat'], ['recap', 'Rekap']];
+              const [kind, label] = kinds[soundIdx % kinds.length];
+              playSound(kind, { force: true });
+              notify(`Suara: ${label}`, 'notification');
+              setSoundIdx(i => i + 1);
+            }} className={`${btn} mt-1 mb-2 bg-emerald-50 text-emerald-800 w-full sm:w-auto`}>
+              <FontAwesomeIcon icon={faMusic} /> Coba suara
+            </button>
+          )}
+        </div>
+        <div className="border-t border-slate-100 pt-2 divide-y divide-slate-100">
           <Toggle checked={!!user?.reminder_enabled} onChange={v => update({ reminder_enabled: v }, v ? 'Pengingat harian aktif.' : 'Pengingat harian dimatikan.')}
             label="Pengingat harian" hint="Diingatkan kalau belum mencatat transaksi hari itu." />
           {user?.reminder_enabled && (

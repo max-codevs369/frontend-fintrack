@@ -16,15 +16,21 @@ self.addEventListener('push', (event) => {
     data = { body: event.data ? event.data.text() : '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'FinTrack', {
-      body: data.body || '',
-      icon: '/wallet-icon-192.png',
-      badge: '/badge-96.png',
-      tag: data.tag || 'fintrack',
-      renotify: true,
-      data: { url: data.url || '/dashboard' },
-    }).then(() => self.clients.matchAll({ type: 'window' }))
-      .then((clients) => clients.forEach((c) => c.postMessage({ type: 'ft:notification' }))),
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      const visible = clients.some((c) => c.visibilityState === 'visible');
+      clients.forEach((c) => c.postMessage({ type: 'ft:notification' }));
+      return self.registration.showNotification(data.title || 'FinTrack', {
+        body: data.body || '',
+        icon: '/wallet-icon-192.png',
+        badge: '/badge-96.png',
+        tag: data.tag || 'fintrack',
+        renotify: true,
+        silent: visible,
+        vibrate: visible ? undefined : [180, 80, 180, 80, 320],
+        timestamp: Date.now(),
+        data: { url: data.url || '/dashboard' },
+      });
+    }),
   );
 });
 

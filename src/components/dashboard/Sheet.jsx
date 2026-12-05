@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXmark, faTriangleExclamation, faCircleCheck, faCircleNotch } from '@fortawesome/free-solid-svg-icons';
+import { faXmark, faTriangleExclamation, faCircleCheck, faCircleNotch, faBell } from '@fortawesome/free-solid-svg-icons';
 
 export function Sheet({ show, onClose, title, subtitle, children, size = 'max-w-lg' }) {
   useEffect(() => {
@@ -102,10 +102,11 @@ export function ConfirmModal({ show, title, message, confirmLabel = 'Hapus', onC
 export function Toast({ toast }) {
   if (!toast) return null;
   const error = toast.type === 'error';
+  const bell = toast.type === 'notification';
   return (
     <div className="fixed bottom-24 md:bottom-6 inset-x-0 z-[70] flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
       <div className={`max-w-md rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3 animate-pop ${error ? 'bg-rose-600' : 'bg-slate-900'} text-white`}>
-        <FontAwesomeIcon icon={error ? faTriangleExclamation : faCircleCheck} className={error ? 'text-white' : 'text-emerald-400'} />
+        <FontAwesomeIcon icon={error ? faTriangleExclamation : bell ? faBell : faCircleCheck} className={error ? 'text-white' : bell ? 'text-amber-300 animate-ring' : 'text-emerald-400'} />
         <p className="text-sm font-bold">{toast.message}</p>
       </div>
     </div>

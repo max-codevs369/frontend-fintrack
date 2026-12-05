@@ -5,7 +5,22 @@ import { initials } from '../../lib/format';
 
 export default function Header({ user, unread, onAdd, onBell, onSettings, onLogout }) {
   const [open, setOpen] = useState(false);
+  const [ringing, setRinging] = useState(false);
   const ref = useRef(null);
+
+  useEffect(() => {
+    let id;
+    const onNew = () => {
+      setRinging(true);
+      clearTimeout(id);
+      id = setTimeout(() => setRinging(false), 1200);
+    };
+    window.addEventListener('ft:new-notification', onNew);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('ft:new-notification', onNew);
+    };
+  }, []);
   useEffect(() => {
     if (!open) return undefined;
     const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
@@ -29,7 +44,7 @@ export default function Header({ user, unread, onAdd, onBell, onSettings, onLogo
         </div>
         <div className="flex items-center gap-1 sm:gap-1.5">
           <button type="button" onClick={onBell} className={iconBtn} aria-label={`Notifikasi${unread ? `, ${unread} belum dibaca` : ''}`}>
-            <FontAwesomeIcon icon={faBell} />
+            <FontAwesomeIcon icon={faBell} className={ringing ? 'animate-ring text-amber-500' : ''} />
             {unread > 0 && <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">{unread > 9 ? '9+' : unread}</span>}
           </button>
           <button type="button" onClick={onAdd} className="hidden md:flex items-center gap-1.5 px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-200 ml-1">

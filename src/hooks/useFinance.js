@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../lib/api';
+import { playSound } from '../lib/sound';
 
 const EMPTY = {
   user: null, pushDevices: 0, transactions: [], wallets: [], budgets: [],
@@ -19,6 +20,7 @@ export default function useFinance() {
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
   const busy = useRef(false);
+  const lastSeen = useRef(null);
 
   const patch = useCallback((p) => setData(d => ({ ...d, ...p })), []);
 
@@ -73,6 +75,20 @@ export default function useFinance() {
       if (e.offline) setOffline(true);
     }
   }, [patch]);
+
+  useEffect(() => {
+    const list = data.notifications;
+    if (loading) return;
+    const newest = list.reduce((m, n) => Math.max(m, n.id), 0);
+    if (lastSeen.current !== null) {
+      const fresh = list.filter(n => n.id > lastSeen.current && !n.read);
+      if (fresh.length) {
+        playSound(fresh[0].kind);
+        window.dispatchEvent(new CustomEvent('ft:new-notification', { detail: { ...fresh[0], count: fresh.length } }));
+      }
+    }
+    lastSeen.current = Math.max(lastSeen.current ?? 0, newest);
+  }, [data.notifications, loading]);
 
   useEffect(() => {
     const id = setTimeout(loadAll, 0);
