@@ -5,6 +5,7 @@ import {
   faCircleNotch, faTriangleExclamation, faCheckCircle, faCircleInfo,
   faArrowTrendUp, faArrowTrendDown,
 } from '@fortawesome/free-solid-svg-icons';
+import { CATEGORIES } from '../../lib/format';
 
 const IMPORT_TEMPLATES = [
   {
@@ -45,10 +46,7 @@ const IMPORT_TEMPLATES = [
   },
 ];
 
-const KATEGORI = {
-  pemasukan: ['Gaji', 'Uang Bulanan' ,'Freelance', 'Investasi', 'Bonus', 'Lainnya'],
-  pengeluaran: ['Makanan', 'Minuman', 'Transportasi', 'Belanja', 'Tagihan', 'Kesehatan', 'Hiburan', 'Lainnya'],
-};
+const KATEGORI = CATEGORIES;
 
 function formatRupiah(num) {
   return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num ?? 0);
@@ -308,7 +306,7 @@ export default function ImportView({
             <button onClick={resetImport} className="flex-1 py-3 rounded-2xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all flex items-center justify-center gap-2">
               <FontAwesomeIcon icon={faRotateLeft} /> Import Lagi
             </button>
-            <button onClick={() => { navigateTo('dashboard'); resetImport(); }}
+            <button onClick={() => { navigateTo('transactions'); resetImport(); }}
               className="flex-1 py-3 rounded-2xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-700 transition-all">
               Lihat Transaksi →
             </button>

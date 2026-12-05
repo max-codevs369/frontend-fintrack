@@ -5,6 +5,7 @@ import Input from './ui/Input';
 import Button from './ui/Button';
 import Alert from './ui/Alert';
 import AuthLayout from './ui/AuthLayout';
+import { api } from '../lib/api';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -17,14 +18,7 @@ export default function ForgotPassword() {
     setLoading(true);
 
     try {
-      const res = await fetch('https://shifty-carey-pentahydroxy.ngrok-free.dev/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error || 'Terjadi kesalahan');
+      const data = await api('/forgot-password', { method: 'POST', body: { email }, auth: false });
       setStatus({ error: '', success: data.message });
     } catch (err) {
       setStatus({ error: err.message, success: '' });

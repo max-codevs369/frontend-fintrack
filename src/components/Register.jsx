@@ -6,6 +6,7 @@ import Input from './ui/Input';
 import Button from './ui/Button';
 import Alert from './ui/Alert';
 import AuthLayout from './ui/AuthLayout';
+import { api, setSession } from '../lib/api';
 
 export default function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: ''});
@@ -18,27 +19,17 @@ export default function Register() {
     e.preventDefault();
     setStatus({ error: '', success: '' });
 
-    if (form.password.length < 6) {
-      setStatus({ error: 'Password minimal 6 karakter', success: '' });
+    if (form.password.length < 8) {
+      setStatus({ error: 'Kata sandi minimal 8 karakter', success: '' });
       return;
     }
 
     setLoading(true);
     try {
-      const res = await fetch('https://shifty-carey-pentahydroxy.ngrok-free.dev/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          name: form.name, 
-          email: form.email, 
-          password: form.password 
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Registrasi gagal');
-
-      setStatus({ error: '', success: 'Akun berhasil dibuat! Mengalihkan ke login...' });
-      setTimeout(() => navigate('/login', { replace: true }), 2000);
+      const data = await api('/register', { method: 'POST', body: form, auth: false });
+      setSession(data.token, data.user);
+      setStatus({ error: '', success: 'Akun berhasil dibuat! Membuka dashboard...' });
+      setTimeout(() => navigate('/dashboard', { replace: true }), 900);
     } catch (err) {
       setStatus({ error: err.message, success: '' });
     } finally {
@@ -78,7 +69,7 @@ export default function Register() {
           <Input 
             label="Kata Sandi" 
             type={showPassword ? "text" : "password"}
-            placeholder="Minimal 6 karakter" 
+            placeholder="Minimal 8 karakter" 
             value={form.password} 
             onChange={e => setForm({...form, password: e.target.value})} 
             icon={faLock} 

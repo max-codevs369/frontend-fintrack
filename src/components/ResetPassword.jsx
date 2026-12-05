@@ -5,6 +5,7 @@ import Input from './ui/Input';
 import Button from './ui/Button';
 import Alert from './ui/Alert';
 import AuthLayout from './ui/AuthLayout';
+import { api } from '../lib/api';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -20,21 +21,14 @@ export default function ResetPassword() {
     e.preventDefault();
     setStatus({ error: '', success: '' });
 
-    if (password.length < 6) {
-      setStatus({ error: 'Password minimal 6 karakter', success: '' });
+    if (password.length < 8) {
+      setStatus({ error: 'Kata sandi minimal 8 karakter', success: '' });
       return;
     }
 
     setLoading(true);
     try {
-      const res = await fetch('https://shifty-carey-pentahydroxy.ngrok-free.dev/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, new_password: password }),
-      });
-      
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Gagal mereset password');
+      await api('/reset-password', { method: 'POST', body: { token, new_password: password }, auth: false });
 
       setStatus({ error: '', success: 'Password berhasil diperbarui!' });
       setTimeout(() => navigate('/login'), 2000);
@@ -57,7 +51,7 @@ export default function ResetPassword() {
         <Input 
           label="Kata Sandi Baru" 
           type={showPassword ? "text" : "password"} 
-          placeholder="Minimal 6 karakter" 
+          placeholder="Minimal 8 karakter" 
           value={password} 
           onChange={e => setPassword(e.target.value)} 
           icon={faLock}

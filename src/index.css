@@ -1,1 +1,49 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="date"], input[type="month"], select {
+  min-height: 2.75rem;
+}
+
+@keyframes ft-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ft-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ft-pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ft-confetti { 0% { background-position: 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 0 220px, 0 260px, 0 200px, 0 240px; } }
+
+.animate-fade { animation: ft-fade .2s ease-out; }
+.animate-sheet { animation: ft-sheet .24s cubic-bezier(.2, .8, .2, 1); }
+.animate-pop { animation: ft-pop .18s ease-out; }
+.animate-fade-in { animation: ft-fade .25s ease-out; }
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(circle, #f59e0b 2px, transparent 3px),
+    radial-gradient(circle, #10b981 2px, transparent 3px),
+    radial-gradient(circle, #6366f1 2px, transparent 3px),
+    radial-gradient(circle, #f43f5e 2px, transparent 3px);
+  background-size: 40px 44px, 52px 38px, 36px 50px, 60px 46px;
+  background-position: 0 0, 13px 7px, 25px 19px, 7px 31px;
+  animation: ft-confetti 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

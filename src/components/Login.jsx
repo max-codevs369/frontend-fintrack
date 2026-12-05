@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import { faEnvelope, faLock, faEyeSlash, faEye } from '@fortawesome/free-solid-svg-icons';
 
 import Input from './ui/Input';
 import Button from './ui/Button';
 import Alert from './ui/Alert';
 import AuthLayout from './ui/AuthLayout';
+import { api, setSession } from '../lib/api';
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -13,28 +14,24 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('https://shifty-carey-pentahydroxy.ngrok-free.dev/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Email atau kata sandi tidak sesuai.');
-
-      localStorage.setItem('token', data.token);
-      navigate('/dashboard', { replace: true });
+      const data = await api('/login', { method: 'POST', body: form, auth: false });
+      setSession(data.token, data.user);
+      navigate(location.state?.from?.pathname ? `${location.state.from.pathname}${location.state.from.search || ''}` : '/dashboard', { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
   };
+
+  if (localStorage.getItem('token')) return <Navigate to="/dashboard" replace />;
 
   return (
     <AuthLayout 
@@ -67,9 +64,9 @@ export default function Login() {
         />
         
         <div className="flex items-center justify-end mb-6 -mt-2">
-          <a href="/forgot-password" className="text-xs font-bold text-emerald-600 hover:text-emerald-500 transition-colors">
+          <Link to="/forgot-password" className="text-xs font-bold text-emerald-600 hover:text-emerald-500 transition-colors">
             Lupa kata sandi?
-          </a>
+          </Link>
         </div>
 
         <div className="pt-2">
