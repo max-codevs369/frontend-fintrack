@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faPlus, faRightLeft, faFileImport, faFileExport, faFire, faLeaf, faLightbulb,
-  faArrowTrendUp, faArrowTrendDown, faCalendarCheck, faChevronRight, faWallet, faBullseye,
+  faArrowTrendUp, faArrowTrendDown, faCalendarCheck, faChevronRight, faWallet, faBullseye, faEye, faEyeSlash,
 } from '@fortawesome/free-solid-svg-icons';
 import TxItem from './TxItem';
 import { Progress } from './Sheet';
@@ -30,7 +30,7 @@ function scoreLabel(s) {
 }
 
 export default function HomeView({ data, go, onAdd, onEdit, onTransfer, onExport, onPay }) {
-  const { money } = useUI();
+  const { money, hide, setHide } = useUI();
   const { user, wallets, transactions, insights, recurring, goals } = data;
   const walletMap = useMemo(() => Object.fromEntries(wallets.map(w => [w.id, w])), [wallets]);
   const total = wallets.reduce((s, w) => s + w.balance, 0);
@@ -61,7 +61,14 @@ export default function HomeView({ data, go, onAdd, onEdit, onTransfer, onExport
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden />
         <div className="absolute right-10 -bottom-16 h-40 w-40 rounded-full bg-white/10" aria-hidden />
         <p className="text-xs font-bold uppercase tracking-widest text-white/80">Total saldo</p>
-        <p className="text-3xl sm:text-4xl font-black mt-1 tracking-tight">{money(total)}</p>
+        <div className="relative flex items-center gap-2 mt-1">
+          <p className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums">{money(total)}</p>
+          <button type="button" onClick={() => setHide(!hide)} aria-pressed={hide}
+            aria-label={hide ? 'Tampilkan saldo' : 'Sembunyikan saldo'} title={hide ? 'Tampilkan saldo' : 'Sembunyikan saldo'}
+            className="h-11 w-11 -my-1.5 shrink-0 rounded-full flex items-center justify-center text-white/90 hover:bg-white/15 active:scale-90 transition">
+            <FontAwesomeIcon icon={hide ? faEyeSlash : faEye} />
+          </button>
+        </div>
         <p className="text-xs text-white/80 mt-1">{wallets.length} dompet</p>
         <div className="grid grid-cols-2 gap-3 mt-5">
           <div className="rounded-2xl bg-white/15 p-3">

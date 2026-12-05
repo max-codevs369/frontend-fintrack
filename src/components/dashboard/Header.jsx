@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWallet, faPlus, faBell, faEye, faEyeSlash, faChevronDown, faGear, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
+import { faWallet, faPlus, faBell, faChevronDown, faGear, faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
 import { initials } from '../../lib/format';
 
-export default function Header({ user, unread, hide, setHide, onAdd, onBell, onSettings, onLogout }) {
+export default function Header({ user, unread, onAdd, onBell, onSettings, onLogout }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -28,9 +28,6 @@ export default function Header({ user, unread, hide, setHide, onAdd, onBell, onS
           <span className="font-black text-lg tracking-tight text-slate-900">FinTrack</span>
         </div>
         <div className="flex items-center gap-1 sm:gap-1.5">
-          <button type="button" onClick={() => setHide(!hide)} className={iconBtn} aria-label={hide ? 'Tampilkan nominal' : 'Sembunyikan nominal'} title={hide ? 'Tampilkan nominal' : 'Sembunyikan nominal'}>
-            <FontAwesomeIcon icon={hide ? faEyeSlash : faEye} />
-          </button>
           <button type="button" onClick={onBell} className={iconBtn} aria-label={`Notifikasi${unread ? `, ${unread} belum dibaca` : ''}`}>
             <FontAwesomeIcon icon={faBell} />
             {unread > 0 && <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">{unread > 9 ? '9+' : unread}</span>}

@@ -56,7 +56,7 @@ export default function Dashboard() {
     setHideState(v);
     localStorage.setItem('ft_hide', v ? '1' : '0');
   };
-  const ui = useMemo(() => ({ hide, money: (v) => (hide ? 'Rp•••••' : rupiah(v)) }), [hide]);
+  const ui = useMemo(() => ({ hide, setHide, money: (v) => (hide ? 'Rp ••••••' : rupiah(v)) }), [hide]);
 
   const notify = useCallback((message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -252,7 +252,7 @@ export default function Dashboard() {
   return (
     <UIContext.Provider value={ui}>
       <div className="min-h-screen bg-slate-50 font-sans">
-        <Header user={data.user} unread={data.unread} hide={hide} setHide={setHide} onAdd={() => setTxModal({ open: true, initial: null })}
+        <Header user={data.user} unread={data.unread} onAdd={() => setTxModal({ open: true, initial: null })}
           onBell={openNotifications} onSettings={() => navigateTo('settings')} onLogout={logout} />
         {offline && (
           <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-center gap-3 text-xs font-bold text-amber-800" role="status">
