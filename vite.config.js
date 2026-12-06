@@ -2,9 +2,30 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function inlineCss() {
+  return {
+    name: 'inline-css',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const html = Object.values(bundle).find(f => f.fileName === 'index.html');
+      if (!html) return;
+      let source = String(html.source);
+      for (const file of Object.values(bundle)) {
+        if (!file.fileName.endsWith('.css')) continue;
+        const tag = new RegExp(`<link rel="stylesheet"[^>]*href="/${file.fileName}"[^>]*>`);
+        if (!tag.test(source)) continue;
+        source = source.replace(tag, () => `<style>${String(file.source)}</style>`);
+      }
+      html.source = source;
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
+    inlineCss(),
     VitePWA({
       registerType: 'autoUpdate',
       strategies: 'injectManifest',
@@ -40,8 +61,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-') || id.includes('node_modules/victory')) return 'charts';
-          if (id.includes('node_modules/@fortawesome')) return 'icons';
           if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) return 'react';
           return undefined;
         },

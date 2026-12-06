@@ -55,7 +55,7 @@ export default function ForgotPassword() {
       )}
 
       <p className="mt-8 text-center text-sm font-medium text-slate-500">
-        <Link to="/login" className="text-emerald-600 hover:text-emerald-500 font-bold transition-all underline underline-offset-4">
+        <Link to="/login" className="text-emerald-700 hover:text-emerald-800 font-bold transition-all underline underline-offset-4">
           Kembali ke Login
         </Link>
       </p>

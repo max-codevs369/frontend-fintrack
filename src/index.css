@@ -12,6 +12,13 @@ html {
 
 html.ft-locked, html.ft-locked body { overflow: hidden; }
 
+.auth-bg {
+  background-image:
+    radial-gradient(28rem 28rem at 0% 0%, rgb(110 231 183 / .35), transparent 70%),
+    radial-gradient(28rem 28rem at 100% 25%, rgb(94 234 212 / .3), transparent 70%),
+    radial-gradient(28rem 28rem at 30% 100%, rgb(186 230 253 / .4), transparent 70%);
+}
+
 body {
   background: #f8fafc;
   color: #0f172a;

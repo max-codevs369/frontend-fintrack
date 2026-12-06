@@ -74,6 +74,7 @@ export default function Register() {
             onChange={e => setForm({...form, password: e.target.value})} 
             icon={faLock} 
             rightIcon={showPassword ? faEyeSlash : faEye}
+          rightIconLabel={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
             onRightIconClick={() => setShowPassword(!showPassword)}
             required
           />
@@ -88,7 +89,7 @@ export default function Register() {
       
       <p className="mt-8 text-center text-sm font-medium text-slate-500">
         Sudah ada akun?{' '}
-        <Link to="/login" className="text-emerald-600 hover:text-emerald-500 font-bold transition-all underline decoration-emerald-500/30 underline-offset-4 hover:decoration-emerald-500">
+        <Link to="/login" className="text-emerald-700 hover:text-emerald-800 font-bold transition-all underline decoration-emerald-500/30 underline-offset-4 hover:decoration-emerald-500">
           Login sekarang
         </Link>
       </p>

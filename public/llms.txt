@@ -1,0 +1,13 @@
+# FinTrack Money
+
+> Aplikasi web (PWA) untuk mencatat pemasukan dan pengeluaran pribadi, mengatur anggaran, mengelola tagihan rutin, dan mengejar target tabungan.
+
+## Halaman
+
+- [Masuk](https://fintrack-money.netlify.app/login): masuk ke akun FinTrack.
+- [Daftar](https://fintrack-money.netlify.app/register): buat akun baru gratis.
+- [Lupa kata sandi](https://fintrack-money.netlify.app/forgot-password): minta tautan atur ulang kata sandi.
+
+## Catatan
+
+- Data keuangan hanya bisa dilihat setelah masuk; tidak ada data publik.

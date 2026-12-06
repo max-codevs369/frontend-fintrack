@@ -59,12 +59,13 @@ export default function Login() {
           onChange={e => setForm({...form, password: e.target.value})} 
           icon={faLock}
           rightIcon={showPassword ? faEyeSlash : faEye}
+          rightIconLabel={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
           onRightIconClick={() => setShowPassword(!showPassword)}
           required
         />
         
         <div className="flex items-center justify-end mb-6 -mt-2">
-          <Link to="/forgot-password" className="text-xs font-bold text-emerald-600 hover:text-emerald-500 transition-colors">
+          <Link to="/forgot-password" className="text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors">
             Lupa kata sandi?
           </Link>
         </div>
@@ -78,7 +79,7 @@ export default function Login() {
       
       <p className="mt-8 text-center text-sm font-medium text-slate-500">
         Belum punya akun?{' '}
-        <Link to="/register" className="text-emerald-600 hover:text-emerald-500 font-bold transition-all relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-emerald-500 hover:after:w-full after:transition-all after:duration-300">
+        <Link to="/register" className="text-emerald-700 hover:text-emerald-800 font-bold transition-all relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-emerald-500 hover:after:w-full after:transition-all after:duration-300">
           Daftar sekarang
         </Link>
       </p>

@@ -7,6 +7,7 @@ export default function Input({
   value, 
   onChange, 
   rightIcon,
+  rightIconLabel,
   onRightIconClick, 
   placeholder, 
   icon,       
@@ -56,10 +57,11 @@ export default function Input({
 
         {rightIcon && (
           <button
-            type="button" 
+            type="button"
             onClick={onRightIconClick}
-            className={`absolute right-4 transition-colors duration-300 z-10 focus:outline-none ${
-              error ? 'text-rose-400' : 'text-slate-400 hover:text-emerald-500'
+            aria-label={rightIconLabel}
+            className={`absolute right-2 h-11 w-11 flex items-center justify-center rounded-xl transition-colors duration-300 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              error ? 'text-rose-600' : 'text-slate-500 hover:text-emerald-600'
             }`}
           >
             <FontAwesomeIcon icon={rightIcon} className="text-sm" />

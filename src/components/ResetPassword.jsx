@@ -56,6 +56,7 @@ export default function ResetPassword() {
           onChange={e => setPassword(e.target.value)} 
           icon={faLock}
           rightIcon={showPassword ? faEyeSlash : faEye}
+          rightIconLabel={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
           onRightIconClick={() => setShowPassword(!showPassword)}
           required
         />
