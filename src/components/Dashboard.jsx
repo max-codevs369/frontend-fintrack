@@ -114,12 +114,13 @@ export default function Dashboard() {
     return { pemasukan: [...out.pemasukan], pengeluaran: [...out.pengeluaran] };
   }, [data.transactions]);
 
-  const ask = (opts) => setConfirm(opts);
+  const ask = (opts) => setConfirm({ ...opts, open: true });
+  const closeConfirm = () => setConfirm(c => (c ? { ...c, open: false } : c));
   const doConfirm = async () => {
     setConfirmBusy(true);
     try {
       await confirm.action();
-      setConfirm(null);
+      closeConfirm();
     } catch (e) {
       notify(e.message, 'error');
     } finally {
@@ -290,29 +291,29 @@ export default function Dashboard() {
           </div>
         </Sheet>
 
-        <TransactionModal show={txModal.open} initial={txModal.initial} onClose={() => setTxModal({ open: false, initial: null })} wallets={data.wallets}
+        <TransactionModal show={txModal.open} initial={txModal.initial} onClose={() => setTxModal(m => ({ ...m, open: false }))} wallets={data.wallets}
           usedCategories={usedCategories} onSubmit={saveTx} onDelete={deleteTx} />
         <TransferModal show={transferOpen} onClose={() => setTransferOpen(false)} wallets={data.wallets}
           onSubmit={payload => run(() => api('/transfers', { method: 'POST', body: payload }), 'Transfer dicatat.')} />
-        <WalletModal show={walletModal.open} initial={walletModal.initial} onClose={() => setWalletModal({ open: false, initial: null })} onSubmit={saveWallet} />
-        <BudgetModal show={budgetModal.open} initial={budgetModal.initial} categories={usedCategories.pengeluaran} onClose={() => setBudgetModal({ open: false, initial: null })}
+        <WalletModal show={walletModal.open} initial={walletModal.initial} onClose={() => setWalletModal(m => ({ ...m, open: false }))} onSubmit={saveWallet} />
+        <BudgetModal show={budgetModal.open} initial={budgetModal.initial} categories={usedCategories.pengeluaran} onClose={() => setBudgetModal(m => ({ ...m, open: false }))}
           onSubmit={payload => api('/budgets', { method: 'POST', body: payload }).then(res => { patch({ budgets: res.budgets }); notify('Anggaran disimpan.'); refreshNotifications(); })} />
-        <GoalModal show={goalModal.open} initial={goalModal.initial} onClose={() => setGoalModal({ open: false, initial: null })}
+        <GoalModal show={goalModal.open} initial={goalModal.initial} onClose={() => setGoalModal(m => ({ ...m, open: false }))}
           onSubmit={payload => (goalModal.initial ? api(`/goals/${goalModal.initial.id}`, { method: 'PUT', body: payload }) : api('/goals', { method: 'POST', body: payload }))
             .then(res => { patch({ goals: res.goals }); notify('Target disimpan.'); })} />
-        <AmountModal show={amountModal.open} goal={amountModal.goal} withdraw={amountModal.withdraw} onClose={() => setAmountModal({ open: false, goal: null, withdraw: false })}
+        <AmountModal show={amountModal.open} goal={amountModal.goal} withdraw={amountModal.withdraw} onClose={() => setAmountModal(m => ({ ...m, open: false }))}
           onSubmit={amount => api(`/goals/${amountModal.goal.id}/deposit`, { method: 'POST', body: { amount } }).then(res => {
             patch({ goals: res.goals });
             const g = res.goals.find(x => x.id === amountModal.goal.id);
             notify(g?.achieved_at && !amountModal.goal.achieved_at ? `🎉 Target ${g.name} tercapai!` : amount > 0 ? 'Tabungan ditambahkan.' : 'Dana diambil.');
             refreshNotifications();
           })} />
-        <RecurringModal show={recModal.open} initial={recModal.initial} wallets={data.wallets} onClose={() => setRecModal({ open: false, initial: null })}
+        <RecurringModal show={recModal.open} initial={recModal.initial} wallets={data.wallets} onClose={() => setRecModal(m => ({ ...m, open: false }))}
           onSubmit={payload => (recModal.initial ? api(`/recurring/${recModal.initial.id}`, { method: 'PUT', body: payload }) : api('/recurring', { method: 'POST', body: payload }))
             .then(res => { patch({ recurring: res.recurring }); notify('Tagihan disimpan.'); })} />
         <NotificationsPanel show={notifOpen} onClose={() => setNotifOpen(false)} items={data.notifications} unread={data.unread}
           onReadAll={() => api('/notifications/read', { method: 'POST' }).then(refreshNotifications)} onOpen={openNotification} />
-        <ConfirmModal show={!!confirm} title={confirm?.title} message={confirm?.message} busy={confirmBusy} onCancel={() => setConfirm(null)} onConfirm={doConfirm}>
+        <ConfirmModal show={!!confirm?.open} title={confirm?.title} message={confirm?.message} busy={confirmBusy} onCancel={closeConfirm} onConfirm={doConfirm}>
           {confirm?.extra}
         </ConfirmModal>
         <Toast toast={toast} />

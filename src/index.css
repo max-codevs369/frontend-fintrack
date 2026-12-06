@@ -7,7 +7,10 @@
 html {
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
+
+html.ft-locked, html.ft-locked body { overflow: hidden; }
 
 body {
   background: #f8fafc;
@@ -22,12 +25,29 @@ body {
 }
 
 @keyframes ft-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ft-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes ft-pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ft-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ft-sheet-in { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes ft-sheet-out { from { transform: translate3d(0, var(--ft-drag, 0px), 0); } to { transform: translate3d(0, 100%, 0); } }
+@keyframes ft-dialog-in { from { transform: translate3d(0, 14px, 0) scale(.965); } to { transform: none; } }
+@keyframes ft-dialog-out { from { transform: none; opacity: 1; } to { transform: translate3d(0, 10px, 0) scale(.97); opacity: 0; } }
+@keyframes ft-pop { 0% { transform: scale(.96); opacity: 0; } 30% { opacity: 1; } 100% { transform: none; opacity: 1; } }
 @keyframes ft-confetti { 0% { background-position: 0 0, 0 0, 0 0, 0 0; } 100% { background-position: 0 220px, 0 260px, 0 200px, 0 240px; } }
 
 .animate-fade { animation: ft-fade .2s ease-out; }
-.animate-sheet { animation: ft-sheet .24s cubic-bezier(.2, .8, .2, 1); }
+.ft-backdrop { animation: ft-fade .2s ease-out backwards; }
+.ft-backdrop[data-state="closed"] { animation: ft-fade-out .2s ease-in forwards; }
+.ft-sheet, .ft-dialog { will-change: transform; backface-visibility: hidden; }
+.ft-sheet { animation: ft-sheet-in .34s cubic-bezier(.32, .72, 0, 1) backwards; transition: transform .25s cubic-bezier(.32, .72, 0, 1); }
+.ft-sheet[data-state="closed"] { animation: ft-sheet-out .22s cubic-bezier(.4, 0, 1, 1) forwards; }
+.ft-dialog { animation: ft-dialog-in .22s cubic-bezier(.2, .9, .3, 1.15) backwards; }
+.ft-dialog[data-state="closed"] { animation: ft-dialog-out .16s ease-in forwards; }
+@media (min-width: 640px) {
+  .ft-sheet { animation: ft-dialog-in .24s cubic-bezier(.2, .9, .3, 1.1) backwards; }
+  .ft-sheet[data-state="closed"] { animation: ft-dialog-out .16s ease-in forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-sheet, .ft-dialog, .ft-sheet[data-state="closed"], .ft-dialog[data-state="closed"] { animation-duration: .01s; }
+}
 .animate-pop { animation: ft-pop .18s ease-out; }
 @keyframes ft-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(18deg); } 30% { transform: rotate(-16deg); } 45% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
 .animate-ring { animation: ft-ring .9s ease-in-out; transform-origin: 50% 10%; }

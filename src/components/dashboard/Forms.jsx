@@ -187,7 +187,7 @@ function WalletForm({ initial, onSubmit, onClose }) {
   return (
     <form className="space-y-4" onSubmit={e => submit(e, { ...form, initial_balance: Number(form.initial_balance) || 0 })}>
       <Field label="Nama dompet">
-        <input autoFocus className={inputCls} value={form.name} maxLength={40} required placeholder="Contoh: BCA, GoPay, Dompet" onChange={e => set({ name: e.target.value })} />
+        <input data-autofocus className={inputCls} value={form.name} maxLength={40} required placeholder="Contoh: BCA, GoPay, Dompet" onChange={e => set({ name: e.target.value })} />
       </Field>
       <Field label="Jenis">
         <div className="flex flex-wrap gap-1.5">
@@ -274,7 +274,7 @@ function GoalForm({ initial, onSubmit, onClose }) {
         </div>
       </Field>
       <Field label="Nama target">
-        <input autoFocus className={inputCls} value={form.name} maxLength={60} required placeholder="Contoh: Laptop baru" onChange={e => set({ name: e.target.value })} />
+        <input data-autofocus className={inputCls} value={form.name} maxLength={60} required placeholder="Contoh: Laptop baru" onChange={e => set({ name: e.target.value })} />
       </Field>
       <Field label="Target dana"><AmountInput value={form.target} onChange={v => set({ target: v })} /></Field>
       <Field label="Tenggat (opsional)" hint="FinTrack menghitung berapa yang perlu ditabung tiap bulan.">
@@ -350,7 +350,7 @@ function RecurringForm({ initial, wallets, onSubmit, onClose }) {
     }}>
       <TypeSwitch value={form.type} onChange={t => set({ type: t, category: t === 'pemasukan' ? 'Gaji' : 'Tagihan' })} />
       <Field label="Nama">
-        <input autoFocus className={inputCls} value={form.name} required maxLength={60} placeholder={form.type === 'pemasukan' ? 'Contoh: Gaji bulanan' : 'Contoh: Listrik, Netflix, Kos'} onChange={e => set({ name: e.target.value })} />
+        <input data-autofocus className={inputCls} value={form.name} required maxLength={60} placeholder={form.type === 'pemasukan' ? 'Contoh: Gaji bulanan' : 'Contoh: Listrik, Netflix, Kos'} onChange={e => set({ name: e.target.value })} />
       </Field>
       <Field label="Jumlah"><AmountInput value={form.amount} onChange={v => set({ amount: v })} /></Field>
       <Field label="Kategori">
