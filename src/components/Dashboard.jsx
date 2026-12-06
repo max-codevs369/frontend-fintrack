@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleNotch, faPlugCircleXmark, faRotateRight } from '@fortawesome/free-solid-svg-icons';
 
+import { syncPush } from '../lib/push';
 import Header from './dashboard/Header';
 import Sidebar from './dashboard/Sidebar';
 import BottomNav from './dashboard/BottomNav';
@@ -69,6 +70,10 @@ export default function Dashboard() {
     window.addEventListener('ft:new-notification', onNew);
     return () => window.removeEventListener('ft:new-notification', onNew);
   }, [notify]);
+  const userId = data.user?.id;
+  useEffect(() => {
+    if (userId) syncPush();
+  }, [userId]);
   useEffect(() => {
     if (!toast) return undefined;
     const id = setTimeout(() => setToast(null), 3200);

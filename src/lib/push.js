@@ -41,10 +41,21 @@ export async function enablePush() {
   }
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyToBytes(key) });
   await api('/push/subscribe', { method: 'POST', body: sub.toJSON() });
+  localStorage.removeItem('ft_push_off');
   return sub;
 }
 
+export async function syncPush() {
+  if (!pushSupported() || Notification.permission !== 'granted' || localStorage.getItem('ft_push_off') === '1') return;
+  try {
+    await enablePush();
+  } catch {
+    return;
+  }
+}
+
 export async function disablePush() {
+  localStorage.setItem('ft_push_off', '1');
   const sub = await currentSubscription();
   if (!sub) return;
   await api('/push/unsubscribe', { method: 'POST', body: { endpoint: sub.endpoint } }).catch(() => {});

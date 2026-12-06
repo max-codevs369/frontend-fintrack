@@ -2,6 +2,8 @@ import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { clientsClaim } from 'workbox-core';
 
+const API_URL = (import.meta.env.VITE_API_URL || 'https://fintrack-api.mibersduoanam.my.id').replace(/\/$/, '');
+
 self.skipWaiting();
 clientsClaim();
 precacheAndRoute(self.__WB_MANIFEST);
@@ -17,7 +19,6 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      const visible = clients.some((c) => c.visibilityState === 'visible');
       clients.forEach((c) => c.postMessage({ type: 'ft:notification' }));
       return self.registration.showNotification(data.title || 'FinTrack', {
         body: data.body || '',
@@ -25,13 +26,26 @@ self.addEventListener('push', (event) => {
         badge: '/badge-96.png',
         tag: data.tag || 'fintrack',
         renotify: true,
-        silent: visible,
-        vibrate: visible ? undefined : [180, 80, 180, 80, 320],
+        vibrate: [180, 80, 180, 80, 320],
         timestamp: Date.now(),
         data: { url: data.url || '/dashboard' },
       });
     }),
   );
+});
+
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const old = event.oldSubscription;
+  event.waitUntil((async () => {
+    const options = old?.options || { userVisibleOnly: true, applicationServerKey: (await (await fetch(`${API_URL}/push/key`)).json()).key };
+    const fresh = event.newSubscription || await self.registration.pushManager.subscribe(options);
+    if (!old?.endpoint) return;
+    await fetch(`${API_URL}/push/renew`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ old_endpoint: old.endpoint, ...fresh.toJSON() }),
+    });
+  })().catch(() => {}));
 });
 
 self.addEventListener('notificationclick', (event) => {
