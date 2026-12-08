@@ -10,7 +10,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-html.ft-locked, html.ft-locked body { overflow: hidden; }
+html.ft-locked { overflow: hidden; scrollbar-gutter: stable; }
 
 .auth-bg {
   background-image:
